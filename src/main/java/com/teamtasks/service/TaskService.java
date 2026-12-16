@@ -6,6 +6,17 @@ import jakarta.inject.Singleton;
 import java.util.Comparator;
 import java.util.List;
 
-// TODO: Déclarer ce bean, injecter TaskRepository et trier les tâches par id.
+@Singleton
 public class TaskService {
+    private final TaskRepository repository;
+
+     public TaskService(TaskRepository repository) {
+         this.repository = repository;
+     }
+
+     public List<Task> findAll() {
+         return repository.findAll().stream()
+             .sorted(Comparator.comparing(Task::id))
+             .toList();
+     }
 }

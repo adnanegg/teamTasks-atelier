@@ -8,5 +8,14 @@ import java.util.List;
 
 @Controller("/tasks")
 public class TaskController {
-    // TODO: Injecter TaskService par constructeur et lui déléguer GET /tasks.
+    private final TaskService service;
+
+     public TaskController(TaskService service) {
+         this.service = service;
+     }
+
+     @Get
+     public List<Task> findAll() {
+          return service.findAll();
+     }
 }
