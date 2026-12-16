@@ -9,14 +9,17 @@ import io.micronaut.http.annotation.Get;
 import io.micronaut.http.annotation.PathVariable;
 import io.micronaut.http.annotation.Post;
 import io.micronaut.http.annotation.Put;
+import io.micronaut.http.annotation.QueryValue;
 import io.micronaut.http.annotation.Status;
 
 import com.teamtasks.dto.CreateTaskRequest;
 import com.teamtasks.dto.UpdateTaskRequest;
 import com.teamtasks.model.Task;
+import com.teamtasks.model.TaskStatus;
 import com.teamtasks.service.TaskService;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller("/tasks")
 public class TaskController {
@@ -27,6 +30,7 @@ public class TaskController {
         this.service = service;
     }
 
+    // TODO: Recevoir le statut facultatif et choisir quelle liste renvoyer.
     @Get
     public List<Task> findAll() {
         return service.findAll();

@@ -27,6 +27,8 @@ public class TaskService {
                 .toList();
     }
 
+    // TODO: Ajouter une méthode qui filtre la liste triée par statut.
+
     public Task findById(Long id) {
         return repository.findById(id);
     }
