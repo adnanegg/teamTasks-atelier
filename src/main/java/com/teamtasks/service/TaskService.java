@@ -27,7 +27,11 @@ public class TaskService {
                 .toList();
     }
 
-    // TODO: Ajouter une méthode qui filtre la liste triée par statut.
+    public List<Task> findByStatus(TaskStatus status) {
+        return findAll().stream()
+                .filter(task -> task.status() == status)
+                .toList();
+    }
 
     public Task findById(Long id) {
         return repository.findById(id);

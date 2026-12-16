@@ -30,10 +30,9 @@ public class TaskController {
         this.service = service;
     }
 
-    // TODO: Recevoir le statut facultatif et choisir quelle liste renvoyer.
     @Get
-    public List<Task> findAll() {
-        return service.findAll();
+    public List<Task> findAll(@QueryValue Optional<TaskStatus> status) {
+        return status.map(service::findByStatus).orElseGet(service::findAll);
     }
 
     @Get("/{id}")
