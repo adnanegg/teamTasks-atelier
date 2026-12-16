@@ -1,5 +1,8 @@
 package com.teamtasks.model;
 
 public record Task(
-    // TODO: Déclarer les quatre composants, avec un statut de type String.
+     Long id,
+     String title,
+     String description,
+     String status
 ) {}
