@@ -28,22 +28,25 @@ public class TaskService {
     }
 
     public Task findById(Long id) {
-        // TODO: Déléguer la recherche au repository.
-        throw new UnsupportedOperationException("À compléter");
+        return repository.findById(id);
     }
 
     public Task create(CreateTaskRequest request) {
-        // TODO: Créer la tâche avec le statut initial TODO.
-        throw new UnsupportedOperationException("À compléter");
+        return repository.save(
+                request.title(),
+                request.description(),
+                TaskStatus.TODO);
     }
 
     public Task update(Long id, UpdateTaskRequest request) {
-        // TODO: Transmettre les champs modifiés au repository.
-        throw new UnsupportedOperationException("À compléter");
+        return repository.update(
+                id,
+                request.title(),
+                request.description(),
+                request.status());
     }
 
     public boolean delete(Long id) {
-        // TODO: Déléguer la suppression et récupérer son résultat.
-        throw new UnsupportedOperationException("À compléter");
+        return repository.delete(id);
     }
 }

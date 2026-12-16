@@ -32,27 +32,30 @@ public class TaskController {
         return service.findAll();
     }
 
-    // TODO: Associer les quatre méthodes suivantes à leurs routes, paramètres et corps HTTP.
-    // Penser à HTTP 201 pour POST.
+    @Get("/{id}")
     public Task findById(Long id) {
-        // TODO: Déléguer la lecture par id.
-        throw new UnsupportedOperationException("À compléter");
+        return service.findById(id);
     }
 
-    public Task create(CreateTaskRequest request) {
-        // TODO: Déléguer la création.
-        throw new UnsupportedOperationException("À compléter");
+    @Post
+    @Status(HttpStatus.CREATED)
+    public Task create(@Body CreateTaskRequest request) {
+        return service.create(request);
     }
 
+    @Put("/{id}")
     public Task update(
-            Long id,
-            UpdateTaskRequest request) {
-        // TODO: Déléguer la modification.
-        throw new UnsupportedOperationException("À compléter");
+            @PathVariable Long id,
+            @Body UpdateTaskRequest request) {
+        return service.update(id, request);
     }
 
-    public HttpResponse<?> delete(Long id) {
-        // TODO: Répondre 204 si la suppression réussit et 404 sinon.
-        throw new UnsupportedOperationException("À compléter");
+    @Delete("/{id}")
+    public HttpResponse<?> delete(@PathVariable Long id) {
+        if (service.delete(id)) {
+            return HttpResponse.noContent();
+        }
+
+        return HttpResponse.notFound();
     }
 }

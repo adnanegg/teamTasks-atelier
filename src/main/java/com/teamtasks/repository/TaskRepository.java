@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class TaskRepository {
 
     private final Map<Long, Task> tasks = new ConcurrentHashMap<>();
-    // TODO: Initialiser le compteur après les ids des deux tâches de départ.
+    private final AtomicLong nextId = new AtomicLong(3L);
 
     public TaskRepository() {
 
@@ -37,16 +37,24 @@ public class TaskRepository {
     }
 
     public Task findById(Long id) {
-        // TODO: Chercher la tâche dans la Map.
-        throw new UnsupportedOperationException("À compléter");
+        return tasks.get(id);
     }
 
     public Task save(
             String title,
             String description,
             TaskStatus status) {
-        // TODO: Allouer un id, stocker la nouvelle tâche et la retourner.
-        throw new UnsupportedOperationException("À compléter");
+        Long id = nextId.getAndIncrement();
+
+        Task task = new Task(
+                id,
+                title,
+                description,
+                status);
+
+        tasks.put(id, task);
+
+        return task;
     }
 
     public Task update(
@@ -54,11 +62,9 @@ public class TaskRepository {
             String title,
             String description,
             TaskStatus status) {
-        // TODO: Remplacer la tâche si elle existe.
-        throw new UnsupportedOperationException("À compléter");
+        return tasks.computeIfPresent(id, (key, oldTask) -> new Task(key, title, description, status));
     }
     public boolean delete(Long id) {
-        // TODO: Supprimer la tâche et indiquer si elle existait.
-        throw new UnsupportedOperationException("À compléter");
-    }
+    return tasks.remove(id) != null;
+}
 }

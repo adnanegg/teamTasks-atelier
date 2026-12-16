@@ -2,6 +2,8 @@ package com.teamtasks.dto;
 
 import io.micronaut.serde.annotation.Serdeable;
 
-// TODO: Annoter ce DTO et déclarer ses composants.
+@Serdeable
 public record CreateTaskRequest(
+    String title,
+    String description
 ) {}
