@@ -1,13 +1,9 @@
 package com.teamtasks;
 
+import io.micronaut.http.annotation.Controller;
+import io.micronaut.http.annotation.Get;
 
-import io.micronaut.http.annotation.*;
-
-@Controller("/hello")
+// TODO: Déclarer le chemin /hello.
 public class TeamTasksController {
-
-    @Get(uri="/", produces="text/plain")
-    public String index() {
-        return "Bienvenue dans TeamTasks !";
-    }
+    // TODO: Ajouter une méthode GET qui renvoie le message de bienvenue en texte brut.
 }
